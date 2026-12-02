@@ -1,0 +1,327 @@
+# AUROVILLE BAKERY
+
+## MOBILE BAKERY ORDERING APPLICATION
+
+---
+
+**By**
+[STUDENT NAME] (Reg_Num)
+
+**CHRIST (Deemed to be University), Bangalore**
+Department of Computer Science
+2025–2026
+
+---
+
+## Table of Contents
+
+| Sl no. | Topic | Page |
+|--------|-------|------|
+| 1. | Introduction | 3 |
+| 2. | Design and Development | 4 |
+| 3. | Screenshots of the App | 7 |
+| 4. | Testing & Implementation | 9 |
+| 5. | Results & Conclusion | 10 |
+| 6. | Future Enhancements | 11 |
+| 7. | References | 12 |
+
+---
+
+## 1. INTRODUCTION
+
+### ❖ Purpose of the Application
+
+In today's digital era, bakeries and food establishments are increasingly adopting mobile technology to enhance customer experience and streamline operations. The **Auroville Bakery** mobile application is designed to provide a seamless digital ordering platform for the iconic Auroville Bakery, located in the heart of Auroville, Tamil Nadu, India — a community known for its commitment to sustainability and organic living since 1972.
+
+The application aims to:
+- Provide a user-friendly interface for browsing and ordering bakery products
+- Enable real-time stock tracking with daily inventory rotation
+- Support custom cake ordering with personalized options
+- Implement a pre-booking system for planned purchases
+- Integrate a loyalty rewards program ("Crumbs") to encourage repeat customers
+- Align with **UN Sustainable Development Goal 12: Responsible Consumption and Production**
+
+### ❖ Scope of the Application
+
+The Auroville Bakery app serves as a comprehensive mobile ordering solution that bridges the gap between the bakery and its customers. It targets Auroville residents, visitors, and online customers who wish to order freshly baked organic products conveniently from their Android devices.
+
+### ❖ Key Features Demonstrated
+
+1. **User Authentication**: Secure signup and login using Supabase Auth with email verification, session persistence, and rate limit handling.
+
+2. **Product Browsing with Real-Time Stock**: Users can browse products organized by categories (Breads, Pastries, Cakes, Cookies, Pies) with live stock tracking that resets daily.
+
+3. **Smart Search with Overlay**: A search-focus mode with dark overlay that displays compact product results as the user types, providing instant filtered results.
+
+4. **Shopping Cart Management**: Full-featured cart with quantity adjustment, stock limit enforcement, and order submission to the Supabase database.
+
+5. **Custom Cake Ordering**: A dedicated form allowing users to customize cakes by flavor, weight, eggless option, delivery date/time, and special instructions with dynamic pricing.
+
+6. **Pre-Booking System**: Advance ordering with date/time selection and SMS confirmation.
+
+7. **User Profile Management**: Editable profile with avatar initials, order statistics, loyalty crumbs balance, and member-since tracking.
+
+8. **Order History**: Detailed history of all past orders with status tracking (Pending, Confirmed, Delivered, Cancelled).
+
+9. **Loyalty Rewards (Crumbs)**: Points-based reward system — earn 10 Crumbs for every ₹100 spent.
+
+---
+
+## 2. DESIGN AND DEVELOPMENT
+
+### ❖ Technology Stack
+
+| Component | Technology |
+|-----------|-----------|
+| Language | Kotlin |
+| IDE | Android Studio |
+| Min SDK | API 24 (Android 7.0) |
+| Target SDK | API 36 |
+| Backend / Database | Supabase (PostgreSQL) |
+| Authentication | Supabase Auth (Email/Password) |
+| Real-time | Supabase Realtime |
+| HTTP Client | Ktor Client (Android) |
+| Serialization | Kotlin Serialization (JSON) |
+| UI Framework | Material Design Components |
+| Architecture | MVVM with Fragments |
+
+### ❖ System Architecture
+
+The application follows a client-server architecture:
+
+- **Frontend (Android App)**: Built with Kotlin using Android Jetpack components including Fragments, ViewLifecycleScope, and RecyclerView. The UI follows Material Design guidelines with a custom dark theme.
+
+- **Backend (Supabase)**: Provides RESTful API endpoints via PostgREST, real-time subscriptions, and built-in authentication. The PostgreSQL database stores products, orders, user profiles, and cart data.
+
+- **Communication**: The app communicates with Supabase using the official Supabase Kotlin SDK (v3.1.1), which handles authentication tokens, API calls, and real-time subscriptions transparently.
+
+### ❖ Database Schema
+
+The Supabase PostgreSQL database consists of the following tables:
+
+**1. profiles** — Stores user profile information
+- `id` (UUID, Primary Key, references auth.users)
+- `full_name` (Text)
+- `email` (Text)
+- `phone` (Text)
+- `crumbs` (Integer, default 0)
+- `created_at` (Timestamp)
+
+**2. products** — Bakery product catalog with daily stock tracking
+- `id` (Integer, Primary Key)
+- `name` (Text)
+- `price` (Numeric)
+- `description` (Text)
+- `image_name` (Text)
+- `category` (Text: Breads, Pastries, Cakes, Cookies, Pies)
+- `current_stock` (Integer)
+- `max_daily_stock` (Integer)
+- `stock_date` (Date)
+
+**3. orders** — Customer order records
+- `id` (Integer, Primary Key)
+- `user_id` (UUID, references profiles)
+- `total_amount` (Numeric)
+- `status` (Text: Pending, Confirmed, Delivered, Cancelled)
+- `special_instructions` (Text)
+- `created_at` (Timestamp)
+
+**4. order_items** — Individual items within each order
+- `id` (Integer, Primary Key)
+- `order_id` (Integer, references orders)
+- `product_id` (Integer, references products)
+- `quantity` (Integer)
+- `price_at_order` (Numeric)
+
+**5. cart** — Persistent shopping cart per user
+- `id` (Integer, Primary Key)
+- `user_id` (UUID, references profiles)
+- `product_id` (Integer, references products)
+- `quantity` (Integer)
+
+### ❖ UI/UX Design Principles
+
+The application employs a **dark theme** design philosophy throughout:
+
+- **Color Palette**: Charcoal background (#1A1A1A), white primary text (#FFFFFF), warm gold accents (#FFD54F), green for stock/success (#81C784), amber for warnings (#FFCC80), and red for errors (#E57373).
+
+- **Typography**: Serif font family for titles and headings to convey the artisanal bakery feel; sans-serif for body text and UI elements.
+
+- **Material Design Components**: MaterialButton, MaterialCardView, BottomNavigationView, BottomSheetDialogFragment, Snackbar, ChipGroup for category filters.
+
+- **Navigation Pattern**: Single-Activity architecture with FragmentContainerView and BottomNavigationView for primary navigation (Home, Cart, Orders, Profile, About).
+
+### ❖ Key Implementation Details
+
+**1. Daily Stock Rotation System**
+The app implements automatic daily stock rotation. When the app detects a new day (comparing `stock_date` with today's date), it randomizes new stock quantities for all products based on category-specific ranges (e.g., Croissants: 150–380 units, Cakes: 96–192 units) and updates the database.
+
+**2. Search Focus Mode**
+When users tap the search bar, a semi-transparent dark overlay (#CC000000) fades over the entire screen. Compact search result rows appear on top, showing product thumbnails (44dp), names, prices, and ADD buttons. Adding a product automatically exits search mode.
+
+**3. Session Persistence**
+The SplashActivity uses `retrieveUserForCurrentSession()` to restore saved Supabase sessions, allowing users to remain logged in across app restarts. Logout is only triggered by the explicit Logout button.
+
+**4. Deferred Profile Creation**
+Since Supabase requires email confirmation, the signup flow caches profile data (name, phone) in SharedPreferences. Upon first successful login after email verification, the app creates the profile in the database from the cached data.
+
+---
+
+## 3. SCREENSHOTS OF THE APP AND DESCRIPTION
+
+### ❖ Screenshots and UI Description
+
+**Screen 1 — Splash Screen**
+Displays the Auroville Bakery logo centered on a dark charcoal background with "Welcome to" and "Auroville Bakery" text. The app checks for an existing session and auto-navigates to Home (if logged in) or Login (if not).
+
+**Screen 2 — Login Screen**
+Features a "Welcome Back" greeting (dynamically changes based on context), email and password input fields with rounded borders, a white Login button, and a "Don't have an account? Sign Up" link. Uses Snackbar popups for error feedback.
+
+**Screen 3 — Signup Screen**
+A scrollable form with fields for Full Name, Email, Phone Number, Password, and a Gender dropdown spinner. Labels are aligned with 300dp-width inputs. Upon submission, the app creates a Supabase auth user and caches profile data for deferred creation.
+
+**Screen 4 — Home Screen**
+The main product browsing screen featuring:
+- Header with bakery logo and name
+- Search bar with magnifying glass icon
+- Auto-scrolling promotional banner carousel (4 banners with offers)
+- Featured products horizontal scroll
+- "Custom Cakes" call-to-action banner
+- Category filter chips (All, Breads, Pastries, Cakes, Cookies, Pies)
+- Vertical product list with images, prices, stock info, quantity steppers, and ADD TO CART buttons
+- Sticky cart banner showing item count and total
+
+**Screen 5 — Search Overlay**
+Activated when the search bar gains focus. A dark overlay covers the screen while compact search results display filtered products in real-time as the user types.
+
+**Screen 6 — Product Detail (Bottom Sheet)**
+A bottom sheet dialog showing full product details: large image, category badge, name, price, stock status with color coding (green for available, amber for low stock, red for sold out), description, quantity stepper with stock limit enforcement, and "Add to Cart · ₹X" button.
+
+**Screen 7 — Cart Screen**
+Displays all cart items with product thumbnails, names, prices, adjustable quantities, and remove buttons. Shows the total amount and a "Place Order" button that submits the order to Supabase.
+
+**Screen 8 — Order Success Screen**
+Confirmation screen with a green checkmark, "Order Confirmed!" message, order details, and a "Continue Shopping" button.
+
+**Screen 9 — Custom Cake Order**
+A specialized form for custom cake orders with dropdown selectors for cake flavor (Vanilla, Chocolate, Red Velvet, Butterscotch, Pineapple, Black Forest, Mango) and weight (0.5kg to 3kg), an eggless toggle, date and time pickers with dark theme, special instructions text area, dynamic price calculation, and order submission.
+
+**Screen 10 — Pre-Booking**
+Allows advance ordering with product name, quantity, pickup date/time selection, phone number, and sends an SMS confirmation upon booking.
+
+**Screen 11 — Profile Screen**
+Features a double-ring avatar with user initials, stats row (Total Orders, Crumbs Balance, Member Since), editable account details (Full Name, Email, Phone) with ViewSwitcher for inline editing, Save Profile button, and Logout button.
+
+**Screen 12 — Order History**
+Lists all past orders in chronological order with order ID, date, status badge (color-coded: green for Delivered, amber for Pending, red for Cancelled), total amount, and item details.
+
+**Screen 13 — About Screen**
+Information about the Auroville Bakery including its history since 1972, commitment to sustainability, organic ingredients, and alignment with UN SDG 12: Responsible Consumption and Production.
+
+---
+
+## 4. TESTING & IMPLEMENTATION
+
+### ❖ Input Controls Used (8+ as per requirement)
+
+| # | Control Type | Where Used |
+|---|-------------|-----------|
+| 1 | EditText (textPersonName) | Signup — Full Name |
+| 2 | EditText (textEmailAddress) | Login/Signup — Email |
+| 3 | EditText (phone) | Signup — Phone Number |
+| 4 | EditText (textPassword) | Login/Signup — Password |
+| 5 | Spinner | Signup — Gender, Custom Cake — Flavor/Weight |
+| 6 | MaterialButton | Login, Signup, Cart, Custom Cake, Pre-Booking |
+| 7 | Switch | Custom Cake — Eggless toggle |
+| 8 | DatePicker (Dialog) | Custom Cake, Pre-Booking — Date selection |
+| 9 | TimePicker (Dialog) | Custom Cake, Pre-Booking — Time selection |
+| 10 | Snackbar | Signup, Login — User feedback popups |
+| 11 | RecyclerView | Home — Product list, Cart — Cart items, Orders |
+| 12 | ChipGroup | Home — Category filter chips |
+| 13 | BottomNavigationView | Main — 5-tab navigation |
+| 14 | BottomSheetDialog | Product Detail — Slide-up detail view |
+| 15 | ViewPager2 | Home — Promotional banner carousel |
+| 16 | SearchView (EditText) | Home — Real-time product search |
+
+### ❖ Android Components Used
+
+| Component | Implementation |
+|-----------|---------------|
+| Activity | SplashActivity, LoginActivity, SignupActivity, MainActivity, ProductDetailActivity |
+| Fragment | HomeFragment, CartFragment, ProfileFragment, OrderHistoryFragment, AboutFragment, CustomCakeFragment, PreBookingFragment, OrderSuccessFragment |
+| RecyclerView | Product listing, cart items, order history, search results |
+| BottomSheetDialogFragment | Product detail overlay |
+| LinearLayout | Signup form, cart items |
+| ScrollView / NestedScrollView | Signup page, Home page |
+| RelativeLayout | Home page root with overlay |
+| ContextMenu | Long-press on products (View Details, Add to Cart) |
+| OptionsMenu / PopupMenu | Share, Rate, Feedback |
+| SharedPreferences | Pending profile data, session caching |
+| Intent (Explicit) | Navigation between activities |
+| Intent (Implicit) | Phone calls, website links, SMS |
+
+### ❖ Testing Scenarios
+
+| Test Case | Expected Result | Status |
+|-----------|----------------|--------|
+| Signup with new email | Account created, redirects to login | ✅ Pass |
+| Signup with existing email | "Account already exists" Snackbar with LOGIN button | ✅ Pass |
+| Login with unverified email | "Please verify your email first" message | ✅ Pass |
+| Login with correct credentials | Navigates to Home, profile created | ✅ Pass |
+| Session persistence | App reopens to Home without login | ✅ Pass |
+| Product search filtering | Products filter in real-time as user types | ✅ Pass |
+| Add to cart from search | Item added, exits search mode | ✅ Pass |
+| Cart quantity exceeds stock | Shows max stock limit Toast | ✅ Pass |
+| Place order | Order saved to Supabase, success screen shown | ✅ Pass |
+| Custom cake order | Order with special instructions saved | ✅ Pass |
+| Pre-booking with SMS | Booking confirmed, SMS sent | ✅ Pass |
+| Profile edit and save | Profile updated in Supabase | ✅ Pass |
+| Logout | Session cleared, redirects to Login | ✅ Pass |
+| Rate limit handling | User-friendly wait message shown | ✅ Pass |
+
+---
+
+## 5. RESULTS & CONCLUSION
+
+### ❖ Key Results Demonstrated
+
+1. **Seamless Authentication Flow**: Secure email-based signup with Supabase Auth, including email verification, session persistence across app restarts, deferred profile creation, and graceful error handling for rate limits and duplicate accounts.
+
+2. **Real-Time Product Management**: Dynamic product catalog with daily stock rotation, category-based filtering via Material Design chips, and instant search with overlay UI.
+
+3. **Comprehensive Ordering System**: Multi-channel ordering through standard cart checkout, custom cake ordering with dynamic pricing, and advance pre-booking with SMS confirmation.
+
+4. **User Engagement Features**: Loyalty rewards system (Crumbs), personalized user profiles with editable details, and detailed order history with status tracking.
+
+5. **Modern UI/UX**: Dark theme design with Material Design components, bottom sheet product details, animated transitions, Snackbar feedback, and responsive layouts optimized for various screen sizes.
+
+### ❖ Conclusion
+
+The Auroville Bakery mobile application successfully demonstrates the integration of modern Android development practices with a cloud-based backend (Supabase) to create a functional and visually appealing bakery ordering platform. The application incorporates all required Android UI components and input controls while providing real-world utility through features like real-time stock management, custom ordering, and loyalty rewards.
+
+The project aligns with UN Sustainable Development Goal 12 (Responsible Consumption and Production) by promoting Auroville Bakery's commitment to organic, locally-sourced ingredients and sustainable baking practices through its dedicated About section and informational content.
+
+---
+
+## 6. FUTURE ENHANCEMENTS
+
+- **Payment Gateway Integration**: Adding UPI, card payments, and wallet support for in-app checkout.
+- **Push Notifications**: Firebase Cloud Messaging for order status updates, promotional offers, and new product alerts.
+- **Order Tracking**: Real-time order status tracking with estimated delivery time.
+- **Multi-Language Support**: Localization for Tamil, French, and other languages spoken in the Auroville community.
+- **Ratings & Reviews**: Allow users to rate products and leave reviews.
+- **Admin Dashboard**: Web-based dashboard for bakery staff to manage products, orders, and inventory.
+- **Cross-Platform Support**: Expanding to iOS using Kotlin Multiplatform.
+
+---
+
+## 7. REFERENCES
+
+1. Supabase Documentation — "Getting Started with Supabase" — https://supabase.com/docs
+2. Android Developer Documentation — "Build your first Android app with Kotlin" — https://developer.android.com/kotlin
+3. Material Design Guidelines — "Material Components for Android" — https://material.io/develop/android
+4. Kotlin Documentation — "Kotlin for Android" — https://kotlinlang.org/docs/android-overview.html
+5. Ktor Client Documentation — "HTTP Client for Kotlin" — https://ktor.io/docs/client.html
+6. Kotlinx Serialization — "Kotlin Serialization Guide" — https://github.com/Kotlin/kotlinx.serialization
+7. United Nations SDG 12 — "Responsible Consumption and Production" — https://sdgs.un.org/goals/goal12
+8. Auroville Bakery — Official Website — https://www.aurovillebakery.com

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UNIT 4: AboutFragment with ScrollView and SDG 12 info -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_md">
+
+        <!-- Logo -->
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/logo" />
+
+        <!-- About Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:text="@string/about_title"
+            android:textColor="@color/colorTextPrimary"
+            android:fontFamily="serif"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <!-- About Description -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:lineSpacingExtra="4dp"
+            android:text="@string/about_description"
+            android:textColor="@color/colorTextSecondary"
+            android:textSize="@dimen/text_body" />
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:layout_marginBottom="@dimen/spacing_lg"
+            android:background="@color/colorDivider" />
+
+        <!-- SDG 12 Section inside CardView -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/BakeryCardStyle"
+            android:layout_marginBottom="@dimen/spacing_lg">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_md">
+
+                <!-- SDG 12 Title -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sdg_title"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="@dimen/text_subtitle"
+                    android:textStyle="bold" />
+
+                <!-- SDG 12 Description -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:lineSpacingExtra="4dp"
+                    android:text="@string/sdg_description"
+                    android:textColor="@color/colorTextSecondary"
+                    android:textSize="@dimen/text_body" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Contact Options Icons Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnCallBakery"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/rounded_card_bg"
+                android:contentDescription="Call Bakery"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_call" />
+
+            <ImageButton
+                android:id="@+id/btnEmailBakery"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/rounded_card_bg"
+                android:contentDescription="Email Bakery"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_email" />
+
+            <ImageButton
+                android:id="@+id/btnInstagram"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/rounded_card_bg"
+                android:contentDescription="Instagram"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_instagram" />
+        </LinearLayout>
+
+        <!-- HorizontalScrollView demo -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:text="Our Specialties"
+            android:textColor="@color/colorTextPrimary"
+            android:textSize="@dimen/text_subtitle"
+            android:textStyle="bold" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="140dp"
+                    android:layout_height="100dp"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:contentDescription="Breads"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/breads" />
+
+                <ImageView
+                    android:layout_width="140dp"
+                    android:layout_height="100dp"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:contentDescription="Croissant"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/croissant" />
+
+                <ImageView
+                    android:layout_width="140dp"
+                    android:layout_height="100dp"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:contentDescription="Chocolate Cake"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/chocolate_cake" />
+
+                <ImageView
+                    android:layout_width="140dp"
+                    android:layout_height="100dp"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:contentDescription="Biscuits"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/biscuits" />
+
+                <ImageView
+                    android:layout_width="140dp"
+                    android:layout_height="100dp"
+                    android:contentDescription="Sourdough"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/sourdough" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- Bottom spacing -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/spacing_xl" />
+
+    </LinearLayout>
+</ScrollView>

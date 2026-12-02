@@ -1,0 +1,25 @@
+﻿--------- beginning of crash
+02-27 16:03:06.157 E/AndroidRuntime( 7570): FATAL EXCEPTION: main
+02-27 16:03:06.157 E/AndroidRuntime( 7570): Process: com.example.aurovillebakeryfinal, PID: 7570
+02-27 16:03:06.157 E/AndroidRuntime( 7570): java.lang.RuntimeException: Unable to start activity ComponentInfo{com.example.aurovillebakeryfinal/com.example.aurovillebakeryfinal.OrderDetailActivity}: java.lang.ClassCastException: androidx.appcompat.widget.AppCompatImageButton cannot be cast to android.widget.TextView
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4280)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4467)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:222)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2823)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.os.Looper.loopOnce(Looper.java:248)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.os.Looper.loop(Looper.java:338)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at java.lang.reflect.Method.invoke(Native Method)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): Caused by: java.lang.ClassCastException: androidx.appcompat.widget.AppCompatImageButton cannot be cast to android.widget.TextView
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at com.example.aurovillebakeryfinal.OrderDetailActivity.onCreate(OrderDetailActivity.kt:34)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.app.Activity.performCreate(Activity.java:9155)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.app.Activity.performCreate(Activity.java:9133)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1521)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4262)
+02-27 16:03:06.157 E/AndroidRuntime( 7570): 	... 13 more

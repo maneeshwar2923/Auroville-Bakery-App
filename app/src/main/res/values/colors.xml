@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Colors (Artisan Dark Theme) -->
+    <color name="colorPrimary">#FF121110</color>         <!-- Warm Charcoal -->
+    <color name="colorPrimaryDark">#FF121110</color>      <!-- Warm Charcoal -->
+    <color name="colorPrimaryLight">#FF191817</color>     <!-- Lighter Charcoal -->
+    <color name="colorAccent">#FFF5F2EB</color>           <!-- Warm Cream White -->
+    <color name="colorAccentDark">#FFE0DDD4</color>       <!-- Dimmer Cream -->
+
+    <!-- Background & Surface -->
+    <color name="colorBackground">#FF121110</color>       <!-- Background -->
+    <color name="colorSurface">#FF191817</color>          <!-- Surface -->
+    <color name="colorSurfaceLight">#FF22201E</color>     <!-- Slightly lighter -->
+    <color name="colorCardBackground">#FF191817</color>   <!-- Card bg -->
+
+    <!-- Text Colors -->
+    <color name="colorTextPrimary">#FFF5F2EB</color>      <!-- Cream text -->
+    <color name="colorTextSecondary">#FFA39A92</color>    <!-- Warm Grey text -->
+    <color name="colorTextAccent">#FFF5F2EB</color>       <!-- Cream accent text -->
+    <color name="colorTextOnAccent">#FF121110</color>     <!-- Dark text on cream -->
+
+    <!-- Utility -->
+    <color name="colorDivider">#FF333333</color>          <!-- Dark grey divider -->
+    <color name="colorError">#FFCF6679</color>            <!-- Error red -->
+    <color name="colorSuccess">#FF81C784</color>          <!-- Success green -->
+    <color name="colorSplashBg">#FF000000</color>         <!-- Splash bg -->
+
+    <!-- Standard -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

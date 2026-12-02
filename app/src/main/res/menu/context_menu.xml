@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UNIT 4: Context Menu for long-press on product items -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/ctx_view_details"
+        android:title="@string/ctx_view_details" />
+
+    <item
+        android:id="@+id/ctx_add_to_cart"
+        android:title="@string/ctx_add_to_cart" />
+</menu>

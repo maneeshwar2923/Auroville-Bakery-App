@@ -1,0 +1,106 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">Auroville Bakery</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_welcome">Welcome to</string>
+    <string name="splash_tagline">Freshly baked with love from Auroville</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome Back</string>
+    <string name="login_subtitle">Sign in to continue</string>
+    <string name="hint_email">Email Address</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_signup_link">Don\'t have an account? <b>Sign Up</b></string>
+
+    <!-- Signup -->
+    <string name="signup_title">Create Account</string>
+    <string name="signup_subtitle">Join the Auroville Bakery family</string>
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_phone">Phone Number</string>
+    <string name="btn_signup">Sign Up</string>
+    <string name="btn_login_link">Already have an account? <b>Log In</b></string>
+    <string name="label_gender">Gender</string>
+    <string name="label_newsletter">Subscribe to newsletter</string>
+    <string name="label_notifications">Enable notifications</string>
+    <string name="label_spice_level">Preferred spice level</string>
+    <string name="label_terms">I agree to the terms and conditions</string>
+
+    <!-- Gender Spinner Options -->
+    <string-array name="gender_options">
+        <item>Select Gender</item>
+        <item>Male</item>
+        <item>Female</item>
+        <item>Other</item>
+        <item>Prefer not to say</item>
+    </string-array>
+
+    <!-- Food Preference Radio Buttons -->
+    <string name="label_food_pref">Food Preference</string>
+    <string name="radio_veg">Vegetarian</string>
+    <string name="radio_nonveg">Non-Vegetarian</string>
+    <string name="radio_vegan">Vegan</string>
+
+    <!-- Main / Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_about">About</string>
+    <string name="menu_home">Home</string>
+    <string name="menu_cart">Cart</string>
+    <string name="menu_about">About</string>
+    <string name="menu_call">Call Us</string>
+    <string name="menu_logout">Log Out</string>
+
+    <!-- Home Fragment -->
+    <string name="home_title">Our Fresh Menu</string>
+    <string name="home_subtitle">Handcrafted daily with organic ingredients</string>
+    <string name="btn_add_to_cart">Add to Cart</string>
+    <string name="toast_added_to_cart">%s added to cart!</string>
+    <string name="toast_welcome">Welcome to Auroville Bakery!</string>
+
+    <!-- Product Detail -->
+    <string name="detail_title">Product Details</string>
+    <string name="btn_call_bakery">Call Bakery</string>
+    <string name="btn_visit_website">Visit Website</string>
+    <string name="bakery_phone">+914132622159</string>
+    <string name="bakery_website">https://www.aurovillebakery.com</string>
+    <string name="product_description">Freshly prepared every morning at the Auroville Bakery using organic, locally-sourced ingredients. Our bakers bring passion and tradition to every item we create.</string>
+
+    <!-- Cart Fragment -->
+    <string name="cart_title">Your Cart</string>
+    <string name="cart_empty">Your cart is empty.\nBrowse our menu to add items!</string>
+    <string name="btn_remove">Remove</string>
+    <string name="cart_total">Total: ₹%s</string>
+    <string name="toast_removed_from_cart">%s removed from cart</string>
+
+    <!-- About Fragment -->
+    <string name="about_title">About Auroville Bakery</string>
+    <string name="about_description">The Auroville Bakery has been serving the community since 1972. Located in the heart of Auroville, Tamil Nadu, we are committed to sustainable baking practices using organic and locally sourced ingredients.\n\nOur bakery produces a wide range of breads, pastries, cakes, and cookies — all crafted with care and love.</string>
+    <string name="sdg_title">🌍 SDG 12: Responsible Consumption &amp; Production</string>
+    <string name="sdg_description">The Auroville Bakery actively supports UN Sustainable Development Goal 12 by:\n\n• Using organic, locally-grown ingredients to reduce carbon footprint\n• Minimizing food waste through careful production planning\n• Using eco-friendly packaging made from recycled materials\n• Composting all organic waste\n• Supporting local farmers and the community economy\n• Running energy-efficient ovens and solar-powered facilities\n\nBy choosing Auroville Bakery, you support responsible consumption and sustainable production.</string>
+
+    <!-- Context Menu -->
+    <string name="ctx_view_details">View Details</string>
+    <string name="ctx_add_to_cart">Add to Cart</string>
+
+    <!-- Popup Menu -->
+    <string name="popup_share">Share App</string>
+    <string name="popup_rate">Rate Us</string>
+    <string name="popup_feedback">Send Feedback</string>
+
+    <!-- Toasts -->
+    <string name="toast_login_success">Login successful!</string>
+    <string name="toast_signup_success">Account created successfully!</string>
+    <string name="toast_fill_fields">Please fill in all fields</string>
+    <string name="toast_share">Sharing Auroville Bakery app…</string>
+    <string name="toast_rate">Thank you for rating!</string>
+    <string name="toast_feedback">Feedback feature coming soon!</string>
+
+    <!-- Price format -->
+    <string name="price_format">₹%.2f</string>
+    
+    <!-- Loyalty -->
+    <string name="crumbs_balance">Crumbs Balance: %d</string>
+    <string name="crumbs_earned">Crumbs Earned: %d</string>
+</resources>
